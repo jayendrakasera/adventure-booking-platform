@@ -1,0 +1,18 @@
+# Java
+target/
+*.class
+*.log
+# Node
+node_modules/
+dist/
+.vite/
+# Secrets
+.env
+.env.*
+!.env.example
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+coverage/
