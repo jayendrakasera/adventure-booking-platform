@@ -1,35 +1,50 @@
 # Adventure Booking Platform
 
-A full-stack booking, ticketing, and operations platform for a multi-activity destination.
+A booking, ticketing, and operations platform for a single-location destination with activities, food, events, and accommodation.
 
-## Planned capabilities
+## Current status
 
-- Customer discovery, availability, multi-service cart, and booking checkout
-- Slot, date-capacity, table, event, and date-range inventory models
-- Automatic and staff-approved booking workflows
-- Full and advance payments through Razorpay (credentials configured outside source control)
-- QR tickets and staff check-in
-- Admin and staff workspaces
-- Fixed packages and customer-created combinations
-- Online and walk-in bookings
+Foundation scaffold committed. The customer discovery page, Spring Boot API module, PostgreSQL migration baseline, public catalogue read endpoints, local Docker services, and architecture notes are in place. Booking, payment, authentication, staff/admin workflows, and production integrations are not implemented yet.
 
-## Architecture
+## Technology
 
-The project starts as a modular monolith. Backend: Java 21, Spring Boot, PostgreSQL. Frontend: React, TypeScript, Vite. Docker Compose supports local development.
+- Java 21, Spring Boot 3.4, Maven
+- PostgreSQL 17, Flyway
+- React 19, TypeScript, Vite
+- Docker Compose; optional Redis profile
+- Planned payment provider: Razorpay
 
 ## Repository layout
 
-```text
-apps/api/       Spring Boot API
-apps/web/       React customer/admin/staff application
-docs/           Architecture and implementation notes
-infra/          Local development infrastructure
-```
+- apps/api — Spring Boot REST API
+- apps/web — React customer/admin/staff application
+- infra — local development services
+- docs — architecture and implementation roadmap
 
-## Getting started
+## Run locally
 
-Setup instructions will be added as the application skeleton is implemented. Never commit real credentials; use environment variables and local-only `.env` files.
+1. Start the database:
+   ```bash
+   docker compose -f infra/docker-compose.yml up -d postgres
+   ```
+2. Start the API from the repository root:
+   ```bash
+   ./mvnw -pl apps/api spring-boot:run
+   ```
+   If Maven Wrapper has not yet been generated, use `mvn -pl apps/api spring-boot:run`.
+3. Start the frontend:
+   ```bash
+   cd apps/web
+   npm install
+   npm run dev
+   ```
+4. API health: `http://localhost:8080/api/v1/health`
+5. OpenAPI UI: `http://localhost:8080/swagger-ui.html`
 
-## Status
+The local database defaults are for development only. Override DB_URL, DB_USERNAME, DB_PASSWORD and Docker POSTGRES_* variables for your environment. Never commit credentials.
 
-Foundation stage. Business operating rules, service catalogue/pricing, payment credentials, and production infrastructure remain configurable rather than hard-coded.
+## Important business configuration
+
+The catalogue is intentionally not seeded with guessed prices or service rules. The discovery notes mention 18 services; the canonical service list, pricing, hours, capacities, booking durations, cancellation rules, and confirmation mode for each must be confirmed with the business before go-live.
+
+See [Architecture](docs/architecture.md) and [Implementation Plan](docs/implementation-plan.md).
