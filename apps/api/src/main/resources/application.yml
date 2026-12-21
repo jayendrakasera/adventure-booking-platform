@@ -1,0 +1,20 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: adventure-booking-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/adventure_booking}
+    username: ${DB_USERNAME:booking}
+    password: ${DB_PASSWORD:booking_local_only}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+    properties.hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+management:
+  endpoints.web.exposure.include: health,info
+  endpoint.health.probes.enabled: true
+springdoc.swagger-ui.path: /swagger-ui.html
