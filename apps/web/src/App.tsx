@@ -12,7 +12,8 @@ const experiences = [
   {name:'Trampoline',type:'PLAY',detail:'Jump into a good time',price:'₹349',unit:'/ person',icon:'🤸',image:'https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=900&q=85'},
   {name:'Arcade',type:'DIGITAL PLAY',detail:'Classic games, fresh challenges',price:'₹200',unit:'/ game credits',icon:'🕹️',image:'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85'},
   {name:'Virtual Reality',type:'IMMERSIVE',detail:'Step into another world',price:'₹299',unit:'/ experience',icon:'🥽',image:'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=900&q=85'},
-  {name:'Swimming Pool',type:'RELAX',detail:'Make a splash and cool down',price:'₹299',unit:'/ person',icon:'🌊',image:'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=85'}
+  {name:'Swimming Pool',type:'RELAX',detail:'Make a splash and cool down',price:'₹299',unit:'/ person',icon:'🌊',image:'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=85'},
+  {name:'Restaurant',type:'FOOD & DRINK',detail:'Refuel with something delicious',price:'₹499',unit:'/ person (indicative)',icon:'🍽️',image:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85'}
 ];
 
 const stays = [
